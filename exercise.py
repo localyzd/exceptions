@@ -1,0 +1,65 @@
+# Build a basic calculator program. It needs to prompt the user for
+# two numbers and an arithmetic operator (+, -, *, or /) and print
+# the result. The program should continue until the user quits.
+
+# Use "while True:" to loop the program until the user quits.
+
+# Use "try:" and "except ValueError:" to handle invalid inputs and
+# "except ZeroDivisionError" to handle division by zero. Be sure to
+# tell the user what error was raised.
+
+# Prompt the user to input two numbers, num1 and num2, as well as
+# an operator. Store these values as variables. num1 and num2 should
+# be cast to ints or floats using int() or float().
+
+# Check the operator using a series of if-elif-else statements. If
+# the operator is one of the four standard arithmetic operators
+# (+, -, *, /) perform the corresponding operation using num1 and num2
+# and store the result in a variable called result.
+
+# If the operator is the character "q", print the message
+# "Exiting calculator" and break out of the infinite loop.
+
+# If the operator is anything else, print the message
+# "Invalid operator" and continue to the next iteration of the loop.
+
+# If there are no errors, print the value of result using an f-string 
+# and the message "Result: {result}".
+
+# Write all of this into a function, have the function return the desired message, 
+# and then print the result of the function
+
+def calculator():
+    while True:
+        while True:
+            try:
+                num1 = float(input("first number: "))
+                num2 = float(input("second number: "))
+                break
+            except ValueError:
+                print("not a number")
+        while True:
+            operator = input("operator (q to quit): ")
+            if operator == "q":
+                break
+            elif operator == "+":
+                result = num1 + num2
+                break
+            elif operator == "-":
+                result = num1 - num2
+                break
+            elif operator == "*":
+                result = num1 * num2
+                break
+            elif operator == "/":
+                try:
+                    result = num1 / num2
+                    break
+                except ZeroDivisionError:
+                    print("can't divide by zero")
+            else:
+                print("invalid operator")
+        if operator == "q":
+            break
+        print(result)
+calculator()
