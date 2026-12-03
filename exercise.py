@@ -29,6 +29,7 @@
 # Write all of this into a function, have the function return the desired message, 
 # and then print the result of the function
 
+
 def calculator():
     while True:
         while True:
@@ -37,7 +38,7 @@ def calculator():
                 num2 = float(input("second number: "))
                 break
             except ValueError:
-                print("not a number")
+                print("ValueError: not a number")
         while True:
             operator = input("operator (q to quit): ")
             if operator == "q":
@@ -56,10 +57,13 @@ def calculator():
                     result = num1 / num2
                     break
                 except ZeroDivisionError:
-                    print("can't divide by zero")
+                    print("ZeroDivisionError: can't divide by zero")
             else:
                 print("invalid operator")
         if operator == "q":
+            print("exiting calculator")
             break
-        print(result)
+        print(f"result: {result}")
+
+
 calculator()
