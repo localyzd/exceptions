@@ -32,45 +32,49 @@
 
 def calculator():
     while True:
-        error = False
+        result = ""
+        while True:
+            error = False
+            try:
+                num1 = float(input("First number: "))
+                num2 = float(input("Second number: "))
+                while True:
+                    operator = input("Operator (q to quit): ")
+                    if operator == "q":
+                        result = "Exiting calculator"
+                        break
+                    elif operator == "+":
+                        result = num1 + num2
+                        break
+                    elif operator == "-":
+                        result = num1 - num2
+                        break
+                    elif operator == "*":
+                        result = num1 * num2
+                        break
+                    elif operator == "/":
+                        try:
+                            result = num1 / num2
+                            break
+                        except ZeroDivisionError:
+                            error = True
+                            print("ZeroDivisionError: can't divide by zero")
+                            break
+                    else:
+                        print("Invalid operator")
+            except ValueError:
+                error = True
+                print("ValueError: not a number")
+            if error is False:
+                break
         try:
-            num1 = float(input("First number: "))
-            num2 = float(input("Second number: "))
-            while True:
-                operator = input("Operator (q to quit): ")
-                if operator == "q":
-                    break
-                elif operator == "+":
-                    result = num1 + num2
-                    break
-                elif operator == "-":
-                    result = num1 - num2
-                    break
-                elif operator == "*":
-                    result = num1 * num2
-                    break
-                elif operator == "/":
-                    try:
-                        result = num1 / num2
-                        break
-                    except ZeroDivisionError:
-                        error = True
-                        print("ZeroDivisionError: can't divide by zero")
-                        break
-                else:
-                    print("Invalid operator")
+            float(result)
+            result = f"Result: {result}"
         except ValueError:
-            error = True
-            print("ValueError: not a number")
-        if error is False:
+            pass
+        print(result)
+        if result == "Exiting calculator":
             break
-    if operator == "q":
-        return "Exiting calculator"
-    return f"Result: {result}"
 
 
-while True:
-    result = calculator()
-    print(result)
-    if result == "Exiting calculator":
-        break
+calculator()
