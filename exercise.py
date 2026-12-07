@@ -38,30 +38,23 @@ def calculator():
             try:
                 num1 = float(input("First number: "))
                 num2 = float(input("Second number: "))
-                while True:
-                    operator = input("Operator (q to quit): ")
-                    if operator == "q":
-                        result = "Exiting calculator"
-                        break
-                    elif operator == "+":
-                        result = num1 + num2
-                        break
-                    elif operator == "-":
-                        result = num1 - num2
-                        break
-                    elif operator == "*":
-                        result = num1 * num2
-                        break
-                    elif operator == "/":
-                        try:
-                            result = num1 / num2
-                            break
-                        except ZeroDivisionError:
-                            error = True
-                            print("ZeroDivisionError: can't divide by zero")
-                            break
-                    else:
-                        print("Invalid operator")
+                operator = input("Operator (q to quit): ")
+                if operator == "q":
+                    result = "Exiting calculator"
+                elif operator == "+":
+                    result = num1 + num2
+                elif operator == "-":
+                    result = num1 - num2
+                elif operator == "*":
+                    result = num1 * num2
+                elif operator == "/":
+                    try:
+                        result = num1 / num2
+                    except ZeroDivisionError:
+                        error = True
+                        print("ZeroDivisionError: can't divide by zero")
+                else:
+                    print("Invalid operator")
             except ValueError:
                 error = True
                 print("ValueError: not a number")
